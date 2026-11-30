@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — peer-radar-2</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub" id="headline">Protocols that record no token yet, ranked by what a launch would be worth.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="modelBox"></section>
+
+<nav class="controls">
+  <input id="q" type="search" placeholder="Search name or slug">
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="chain"><option value="">All chains</option></select>
+  <label class="chk"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <select id="sort">
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: age</option>
+    <option value="peer">Sort: peer multiple</option>
+  </select>
+  <div class="tabs">
+    <button id="tabBoard" class="tab on" type="button">Pre-token board</button>
+    <button id="tabLive" class="tab" type="button">Live tokens (set aside)</button>
+  </div>
+</nav>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+      <th class="num">Peer x</th><th class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <table id="liveTable" hidden>
+    <thead><tr>
+      <th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap/TVL</th><th class="num">7d</th>
+    </tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+  <section id="detail" hidden></section>
+</main>
+
+<footer>
+  <p>Implied value is this board's own model claim, not a prediction that a token will launch.
+  Method: implied = TVL x category peer multiple (median mcap/TVL of live protocols in the same
+  category, clamped 0.15-2.5) x growth multiplier x maturity multiplier. Every row's detail view
+  shows its own numbers. Data: the sealed DefiLlama snapshot named in the header.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
